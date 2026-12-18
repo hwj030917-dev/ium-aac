@@ -129,8 +129,10 @@
     var s = profile.settings;
     if (!s.bigOverlay) return;
     var ov = $('speak-overlay');
+    if (ov.hidden) state.overlayReturn = document.activeElement;
     $('speak-overlay-text').textContent = text;
     ov.hidden = false;
+    try { $('speak-overlay-close').focus({ preventScroll: true }); } catch (e) {}
     state.overlayToken++;
     var token = state.overlayToken;
     if (state.overlayTimer) clearTimeout(state.overlayTimer);
@@ -141,7 +143,14 @@
   function hideOverlay() {
     state.overlayToken++;
     if (state.overlayTimer) { clearTimeout(state.overlayTimer); state.overlayTimer = null; }
-    $('speak-overlay').hidden = true;
+    var ov = $('speak-overlay');
+    if (ov.hidden) return;
+    ov.hidden = true;
+    var back = state.overlayReturn;
+    state.overlayReturn = null;
+    if (back && document.contains(back) && typeof back.focus === 'function') {
+      try { back.focus({ preventScroll: true }); } catch (e) {}
+    }
   }
 
   function doSpeak(text, opts) {
@@ -241,7 +250,6 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sentence-chip';
-      btn.setAttribute('role', 'listitem');
       btn.setAttribute('data-dwell', '');
       btn.setAttribute('aria-label', t('tile_remove_aria').replace('{w}', tileLabel(tl)));
       btn.innerHTML = '<span class="chip-ic">' + icon(tl.icon) + '</span><span>' + esc(tileLabel(tl)) + '</span><span class="chip-x" aria-hidden="true">×</span>';
@@ -850,6 +858,20 @@
   }
 
   // ── Event wiring ──────────────────────────────────────────────────────
+  // Keep keyboard focus inside the open dialog.
+  function trapFocus(e, container) {
+    if (e.key !== 'Tab') return;
+    var list = Array.prototype.filter.call(
+      container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+      function (el) { return !el.disabled && el.offsetParent !== null; }
+    );
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!container.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  }
+
   function wireEvents() {
     // nav
     document.querySelectorAll('.main-nav .nav-btn').forEach(function (b) {
@@ -1088,14 +1110,24 @@
       var active = document.activeElement;
       var tag = active ? active.tagName : '';
       var inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      var typing = tag === 'TEXTAREA' || (tag === 'INPUT' && /^(text|search|email|number|url)$/.test((active.type || '').toLowerCase()));
+
+      if (!$('welcome').hidden) { trapFocus(e, $('welcome')); return; }
+      if (!$('speak-overlay').hidden) {
+        if (e.key === 'Escape') hideOverlay();
+        return;
+      }
+      if (!$('pain-card-modal').hidden) {
+        if (e.key === 'Escape') { closePainCard(); return; }
+        trapFocus(e, $('pain-card-modal'));
+        return;
+      }
 
       if (e.key === 'Escape') {
-        if (!$('pain-card-modal').hidden) { closePainCard(); return; }
-        if (!$('speak-overlay').hidden) { hideOverlay(); return; }
         if (profile.settings.inputMode === 'scan' && scanner.isActive()) { scanner.back(); return; }
         return;
       }
-      if (profile.settings.inputMode === 'scan' && scanner.isActive() && $('welcome').hidden) {
+      if (profile.settings.inputMode === 'scan' && scanner.isActive() && !typing) {
         var manual = profile.settings.scanMode === 'manual';
         if (manual) {
           if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); scanner.next(); return; }
