@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-contrast="normal" data-tile="md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="이음말 (Ium AAC) — 말로 의사표현이 어려운 사람을 위한 오프라인 한국어/영어 AAC 보드. 머무름(dwell), 스위치 스캔, 키보드, 큰 타일, 아픔 표현, 응급 카드.">
+  <meta name="theme-color" content="#0e7c7b">
+  <title>이음말 · Ium AAC — 손끝에서 목소리까지</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7c7b'/%3E%3Cpath d='M14 22a8 8 0 0 1 8-8h14a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8h-4l-8 8v-8h-2a8 8 0 0 1-8-8z' fill='%23fff'/%3E%3Ccircle cx='23' cy='26' r='2.6' fill='%230e7c7b'/%3E%3Ccircle cx='30' cy='26' r='2.6' fill='%230e7c7b'/%3E%3Ccircle cx='37' cy='26' r='2.6' fill='%230e7c7b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip-link">본문으로 바로가기</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40" focusable="false">
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="currentColor"/>
+          <path d="M10 17a6 6 0 0 1 6-6h11a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6h-3l-6 6v-6h-2a6 6 0 0 1-6-6z" fill="#fff"/>
+          <circle cx="17.5" cy="19.5" r="2" fill="currentColor"/>
+          <circle cx="23.5" cy="19.5" r="2" fill="currentColor"/>
+          <circle cx="29.5" cy="19.5" r="2" fill="currentColor"/>
+          <path d="M34 27a6 6 0 0 0 6-6v-2" fill="none" stroke="currentColor" stroke-width="0" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name" id="brand-name">이음말</span>
+        <span class="brand-tagline" id="brand-tagline">손끝에서 목소리까지 — 내 몸에 맞춰지는 AAC</span>
+      </span>
+    </div>
+
+    <nav class="main-nav" aria-label="주요 화면">
+      <button type="button" class="nav-btn is-active" data-screen="talk" aria-current="page">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+        <span data-i18n="nav_talk">말하기</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="pain">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M13 6l-4 6h3l-1.5 6 4.5-6.5h-3z"/></svg>
+        <span data-i18n="nav_pain">아픔 표현</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="12" cy="11" r="2.4"/><path d="M8 16.5c.5-1.5 2-2.4 4-2.4s3.5.9 4 2.4"/></svg>
+        <span data-i18n="nav_card">응급 카드</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="history">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <span data-i18n="nav_history">최근 기록</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="settings">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+        <span data-i18n="nav_settings">설정</span>
+      </button>
+    </nav>
+
+    <div class="header-tools">
+      <button type="button" id="lang-toggle" class="pill-btn" aria-label="Switch interface language to English">English</button>
+    </div>
+  </header>
+
+  <div class="status-bar" id="status-bar" role="status" aria-live="polite">
+    <span class="mode-chip" id="mode-chip">입력 · 누르기</span>
+    <span class="status-hint" id="status-hint"></span>
+  </div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ────────────────────────────── TALK ────────────────────────────── -->
+    <section id="screen-talk" class="screen" aria-labelledby="talk-heading">
+      <h1 id="talk-heading" class="visually-hidden" data-i18n="nav_talk">말하기</h1>
+
+      <div class="sentence-bar" role="region" aria-label="만들고 있는 문장">
+        <div class="sentence-head">
+          <span class="sentence-label" data-i18n="talk_sentence">만들고 있는 문장</span>
+          <div class="sentence-actions">
+            <button type="button" id="btn-speak" class="btn btn-primary" data-dwell>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l5 4V6l-5 4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>
+              <span data-i18n="btn_speak">말하기</span>
+            </button>
+            <button type="button" id="btn-back" class="btn" data-dwell>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L4 11l5 5"/><path d="M4 11h10a5 5 0 0 1 0 10h-3"/></svg>
+              <span data-i18n="btn_back">지우기</span>
+            </button>
+            <button type="button" id="btn-clear" class="btn" data-dwell>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4.5h6V7M7 7l1 13h8l1-13M10 10.5v6M14 10.5v6"/></svg>
+              <span data-i18n="btn_clear">비우기</span>
+            </button>
+          </div>
+        </div>
+        <div id="sentence" class="sentence" role="list" aria-live="polite" aria-label="만들고 있는 문장"></div>
+        <p id="sentence-empty" class="sentence-empty">아래 타일을 눌러 문장을 만드세요</p>
+      </div>
+
+      <div class="quick-row">
+        <span class="tiny-label" data-i18n="quick_title">빠른 말 — 누르면 바로 말해요</span>
+        <div id="quick" class="quick-list"></div>
+      </div>
+
+      <div class="type-row">
+        <label for="type-input" class="type-label" data-i18n="type_label">직접 입력해서 말하기</label>
+        <div class="type-controls">
+          <input type="text" id="type-input" class="type-input" autocomplete="off" enterkeyhint="send" placeholder="여기에 쓰고 말하기…">
+          <button type="button" id="type-speak" class="btn btn-primary" data-dwell>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l5 4V6l-5 4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6"/></svg>
+            <span data-i18n="type_button">말하기</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="cat-tabs" class="cat-tabs" role="tablist" aria-label="낱말 분류"></div>
+
+      <div id="tile-grid" class="tile-grid" role="group" aria-label="낱말 타일" data-size="md"></div>
+      <p class="screen-note" id="talk-note"></p>
+    </section>
+
+    <!-- ────────────────────────────── PAIN ────────────────────────────── -->
+    <section id="screen-pain" class="screen" aria-labelledby="pain-heading" hidden>
+      <header class="screen-head">
+        <h2 id="pain-heading" data-i18n="pain_title">아픈 곳을 알려 주세요</h2>
+        <p data-i18n="pain_sub">아픈 곳을 고르고, 정도와 느낌을 더하면 의료진에게 보여 줄 문장이 만들어져요.</p>
+      </header>
+
+      <div class="pain-layout">
+        <div class="pain-figures" role="group" aria-label="아픈 부위">
+          <div class="pain-figure">
+            <div id="pain-front" class="pain-svg"></div>
+            <span class="fig-cap" data-i18n="pain_front">앞</span>
+          </div>
+          <div class="pain-figure">
+            <div id="pain-back" class="pain-svg"></div>
+            <span class="fig-cap" data-i18n="pain_back">뒤</span>
+          </div>
+        </div>
+
+        <div class="pain-controls">
+          <fieldset class="pain-step">
+            <legend data-i18n="pain_step1">1. 어디가 아파요? (여러 곳 가능)</legend>
+            <div id="pain-region-chips" class="chip-row"></div>
+            <p id="pain-region-empty" class="muted small" data-i18n="pain_sentence_empty">아픈 곳을 골라 주세요. 고르면 여기에 문장이 만들어져요.</p>
+          </fieldset>
+
+          <fieldset class="pain-step">
+            <legend data-i18n="pain_step2">2. 얼마나 아파요?</legend>
+            <div class="level-control">
+              <input type="range" id="pain-level" min="0" max="10" step="1" value="0" aria-label="아픔 정도">
+              <output id="pain-level-out" class="level-out" for="pain-level">
+                <strong id="pain-level-num">0</strong>
+                <span id="pain-level-word">아프지 않아요</span>
+              </output>
+            </div>
+          </fieldset>
+
+          <fieldset class="pain-step">
+            <legend data-i18n="pain_step3">3. 어떻게 아파요? (여러 개 가능)</legend>
+            <div id="pain-sensations" class="chip-row"></div>
+          </fieldset>
+
+          <fieldset class="pain-step">
+            <legend data-i18n="pain_step4">4. 언제부터 아파요?</legend>
+            <div id="pain-timing" class="chip-row"></div>
+          </fieldset>
+
+          <div class="pain-sentence-box" aria-live="polite">
+            <span class="tiny-label" data-i18n="pain_sentence_label">만들어진 말</span>
+            <p id="pain-sentence" class="pain-sentence"></p>
+            <div class="pain-actions">
+              <button type="button" id="pain-say" class="btn btn-primary" data-dwell>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l5 4V6l-5 4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6"/></svg>
+                <span data-i18n="pain_say">이렇게 말하기</span>
+              </button>
+              <button type="button" id="pain-show-card" class="btn" data-dwell>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17.5V21"/></svg>
+                <span data-i18n="pain_show_card">병원 카드로 크게 보기</span>
+              </button>
+              <button type="button" id="pain-clear" class="btn" data-dwell>
+                <span data-i18n="pain_clear">비우기</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────── CARD ────────────────────────────── -->
+    <section id="screen-card" class="screen" aria-labelledby="card-heading" hidden>
+      <header class="screen-head">
+        <h2 id="card-heading" data-i18n="card_title">응급 · 대화 카드</h2>
+        <p data-i18n="card_sub">이 화면을 상대방에게 보여 주세요. 큰 버튼을 누르면 바로 말해요.</p>
+      </header>
+
+      <div class="card-sheet">
+        <p id="card-statement-ko" class="card-statement" lang="ko"></p>
+        <p id="card-statement-en" class="card-statement secondary" lang="en"></p>
+        <button type="button" id="card-say" class="btn btn-primary big-btn" data-dwell>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l5 4V6l-5 4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>
+          <span data-i18n="card_say">이 문장 말하기</span>
+        </button>
+        <div id="card-details" class="card-details" hidden></div>
+        <div id="card-buttons" class="card-buttons"></div>
+        <p class="muted small center" data-i18n="card_edit_hint">설정 → 대화 카드 정보에서 바꿀 수 있어요. 입력한 내용은 이 기기에만 저장됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────── HISTORY ────────────────────────────── -->
+    <section id="screen-history" class="screen" aria-labelledby="history-heading" hidden>
+      <header class="screen-head">
+        <h2 id="history-heading" data-i18n="history_title">최근 말한 문장</h2>
+        <p data-i18n="history_sub">이 기기에만 저장됩니다. 최근 50개까지 남아요.</p>
+      </header>
+      <p id="history-empty" class="empty-state" data-i18n="history_empty">아직 말한 문장이 없어요. 말하기 화면에서 타일을 눌러 보세요.</p>
+      <ul id="history-list" class="history-list"></ul>
+      <button type="button" id="history-clear" class="btn btn-danger" data-i18n="history_clear">기록 지우기</button>
+    </section>
+
+    <!-- ────────────────────────────── SETTINGS ────────────────────────────── -->
+    <section id="screen-settings" class="screen" aria-labelledby="settings-heading" hidden>
+      <header class="screen-head">
+        <h2 id="settings-heading" data-i18n="settings_title">설정</h2>
+      </header>
+
+      <div class="settings-grid">
+        <section class="set-card" aria-labelledby="sec-input-h">
+          <h3 id="sec-input-h" data-i18n="sec_input">입력 방식 — 내 몸에 맞게</h3>
+          <div class="opt-grid" id="set-input-mode" role="radiogroup">
+            <label class="opt-card">
+              <input type="radio" name="inputMode" value="touch">
+              <span class="opt-title"><span data-i18n="mode_touch">누르기</span></span>
+              <span class="opt-desc" data-i18n="mode_touch_desc">손가락으로 타일을 바로 누릅니다.</span>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="inputMode" value="dwell">
+              <span class="opt-title"><span data-i18n="mode_dwell">머무름</span></span>
+              <span class="opt-desc" data-i18n="mode_dwell_desc">타일 위에 포인터를 머무르면 선택돼요.</span>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="inputMode" value="scan">
+              <span class="opt-title"><span data-i18n="mode_scan">스위치 스캔</span></span>
+              <span class="opt-desc" data-i18n="mode_scan_desc">하나의 스위치로 행 → 칸을 골라요.</span>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="inputMode" value="keyboard">
+              <span class="opt-title"><span data-i18n="mode_keyboard">키보드</span></span>
+              <span class="opt-desc" data-i18n="mode_keyboard_desc">방향키로 이동하고 엔터로 선택합니다.</span>
+            </label>
+          </div>
+
+          <div class="set-row" id="row-dwell">
+            <label for="set-dwell" data-i18n="set_dwell">머무름 시간</label>
+            <div class="range-wrap">
+              <input type="range" id="set-dwell" min="400" max="3000" step="100" value="1200">
+              <output id="set-dwell-val" for="set-dwell">1.2초</output>
+            </div>
+            <p class="muted small" data-i18n="set_dwell_hint">타일 위에 시선이나 포인터를 이만큼 머무르면 선택돼요.</p>
+          </div>
+
+          <div class="set-row" id="row-scan">
+            <label for="set-scan-mode" data-i18n="set_scan_mode">스캔 방식</label>
+            <select id="set-scan-mode" class="select">
+              <option value="auto" data-i18n="scan_auto">자동 스캔 (한 스위치)</option>
+              <option value="manual" data-i18n="scan_manual">수동 스캔 (두 스위치: 스페이스=다음, 엔터=선택)</option>
+            </select>
+            <label for="set-scan-speed" data-i18n="set_scan_speed">스캔 속도</label>
+            <div class="range-wrap">
+              <input type="range" id="set-scan-speed" min="600" max="4000" step="100" value="1500">
+              <output id="set-scan-speed-val" for="set-scan-speed">1.5초</output>
+            </div>
+          </div>
+        </section>
+
+        <section class="set-card" aria-labelledby="sec-display-h">
+          <h3 id="sec-display-h" data-i18n="sec_display">화면과 글자</h3>
+
+          <div class="set-row">
+            <span class="set-label" data-i18n="set_tile_size">타일 크기</span>
+            <div class="seg" role="radiogroup">
+              <label><input type="radio" name="tileSize" value="sm"><span data-i18n="size_sm">작게</span></label>
+              <label><input type="radio" name="tileSize" value="md"><span data-i18n="size_md">보통</span></label>
+              <label><input type="radio" name="tileSize" value="lg"><span data-i18n="size_lg">크게</span></label>
+              <label><input type="radio" name="tileSize" value="xl"><span data-i18n="size_xl">아주 크게</span></label>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <span class="set-label" data-i18n="set_symbols">타일 표시</span>
+            <div class="seg" role="radiogroup">
+              <label><input type="radio" name="symbols" value="both"><span data-i18n="symbols_both">그림 + 글자</span></label>
+              <label><input type="radio" name="symbols" value="text"><span data-i18n="symbols_text">글자만</span></label>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <span class="set-label" data-i18n="set_theme">밝기</span>
+            <div class="seg" role="radiogroup">
+              <label><input type="radio" name="theme" value="light"><span data-i18n="theme_light">밝게</span></label>
+              <label><input type="radio" name="theme" value="dark"><span data-i18n="theme_dark">어둡게</span></label>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <span class="set-label" data-i18n="set_contrast">고대비</span>
+            <div class="seg" role="radiogroup">
+              <label><input type="radio" name="contrast" value="normal"><span data-i18n="contrast_normal">기본</span></label>
+              <label><input type="radio" name="contrast" value="high"><span data-i18n="contrast_high">고대비 (검정 바탕 · 노랑 글자)</span></label>
+            </div>
+          </div>
+
+          <div class="set-row checks">
+            <label class="check"><input type="checkbox" id="set-colorsafe"><span data-i18n="set_colorsafe">색 구분 쉬운 팔레트 (색약 친화)</span></label>
+            <label class="check"><input type="checkbox" id="set-motion"><span data-i18n="set_motion">모션 줄이기</span></label>
+            <label class="check"><input type="checkbox" id="set-spacing"><span data-i18n="set_spacing">글자 간격 넓게 (읽기 편하게)</span></label>
+          </div>
+        </section>
+
+        <section class="set-card" aria-labelledby="sec-speech-h">
+          <h3 id="sec-speech-h" data-i18n="sec_speech">말소리</h3>
+          <div class="set-row">
+            <label for="set-rate" data-i18n="set_rate">말하기 속도</label>
+            <div class="range-wrap">
+              <input type="range" id="set-rate" min="0.5" max="1.6" step="0.05" value="1">
+              <output id="set-rate-val" for="set-rate">1.00×</output>
+            </div>
+          </div>
+          <div class="set-row checks">
+            <label class="check"><input type="checkbox" id="set-speak-tap"><span data-i18n="set_speak_tap">타일을 누를 때마다 읽어 주기</span></label>
+            <label class="check"><input type="checkbox" id="set-overlay"><span data-i18n="set_overlay">말할 때 화면에 크게 보여 주기</span></label>
+          </div>
+          <div class="set-row">
+            <label for="set-voice" data-i18n="set_voice">목소리</label>
+            <select id="set-voice" class="select"><option value="">기기 기본 목소리</option></select>
+          </div>
+        </section>
+
+        <section class="set-card" aria-labelledby="sec-tiles-h">
+          <h3 id="sec-tiles-h" data-i18n="sec_my_tiles">내 타일</h3>
+          <p class="muted small" data-i18n="my_tiles_sub">자주 쓰는 낱말을 추가하거나, 안 쓰는 타일을 숨길 수 있어요.</p>
+
+          <h4 data-i18n="add_tile_title">새 타일 추가</h4>
+          <div class="add-tile-form">
+            <label class="field"><span data-i18n="field_ko">한국어 낱말</span><input type="text" id="new-tile-ko" maxlength="24" autocomplete="off"></label>
+            <label class="field"><span data-i18n="field_en">English word</span><input type="text" id="new-tile-en" maxlength="30" autocomplete="off"></label>
+            <label class="field"><span data-i18n="field_icon">그림</span><select id="new-tile-icon" class="select"></select></label>
+            <label class="field"><span data-i18n="field_cat">분류</span><select id="new-tile-cat" class="select"></select></label>
+            <button type="button" id="new-tile-add" class="btn btn-primary" data-i18n="btn_add">타일 추가</button>
+          </div>
+          <div id="custom-tile-list" class="chip-row"></div>
+
+          <h4 data-i18n="all_tiles">타일 숨기기 — 누르면 숨겨져요</h4>
+          <div id="tile-hide-list" class="tile-chip-list"></div>
+
+          <h4 data-i18n="hidden_list">숨긴 타일 — 누르면 되살아나요</h4>
+          <div id="tile-hidden-list" class="chip-row"></div>
+          <button type="button" id="btn-reset-tiles" class="btn" data-i18n="btn_reset_tiles">타일 기본값으로 되돌리기</button>
+        </section>
+
+        <section class="set-card" aria-labelledby="sec-backup-h">
+          <h3 id="sec-backup-h" data-i18n="sec_backup">백업 · 옮기기</h3>
+          <p class="muted small" data-i18n="backup_sub">설정·내 타일·기록·카드 정보를 JSON 하나로 옮길 수 있어요. 파일은 이 기기 안에서만 만들어집니다.</p>
+          <div class="backup-actions">
+            <button type="button" id="btn-export" class="btn" data-i18n="btn_export">프로필 내보내기 (JSON)</button>
+            <label class="btn file-btn"><span data-i18n="btn_import">프로필 파일 불러오기</span><input type="file" id="file-import" accept="application/json,.json"></label>
+          </div>
+          <label class="field"><span class="visually-hidden" data-i18n="import_placeholder">여기에 JSON을 붙여넣어도 돼요</span>
+            <textarea id="import-paste" rows="2" placeholder="여기에 JSON을 붙여넣어도 돼요"></textarea></label>
+          <div class="backup-actions">
+            <button type="button" id="btn-import-paste" class="btn" data-i18n="btn_import_paste">붙여넣은 JSON 불러오기</button>
+            <button type="button" id="btn-reset-all" class="btn btn-danger" data-i18n="btn_reset_all">모든 설정 되돌리기</button>
+          </div>
+        </section>
+
+        <section class="set-card" aria-labelledby="sec-card-h">
+          <h3 id="sec-card-h" data-i18n="sec_card_info">대화 카드 정보</h3>
+          <div class="card-form">
+            <label class="field"><span data-i18n="card_name">이름</span><input type="text" id="card-name" maxlength="60" autocomplete="off" placeholder="이름 (선택)"></label>
+            <label class="field"><span data-i18n="card_contact">보호자 연락처</span><input type="text" id="card-contact" maxlength="80" autocomplete="off" placeholder="연락처 (선택)"></label>
+            <label class="field"><span data-i18n="card_note">메모 (알레르기 · 복용 약 등)</span><input type="text" id="card-note" maxlength="200" autocomplete="off" placeholder="메모 (선택)"></label>
+            <button type="button" id="card-save" class="btn btn-primary" data-i18n="card_save">저장</button>
+          </div>
+        </section>
+
+        <section class="set-card about" aria-labelledby="sec-about-h">
+          <h3 id="sec-about-h" data-i18n="sec_about">이 앱에 대해</h3>
+          <p data-i18n="about_p1"></p>
+          <p data-i18n="about_p2"></p>
+          <p class="muted" data-i18n="about_privacy1"></p>
+          <p class="muted" data-i18n="about_privacy2"></p>
+          <p class="muted" data-i18n="about_credit"></p>
+          <p class="muted" data-i18n="about_disclaimer"></p>
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <span id="footer-text">오프라인 동작 · 계정 없음 · 네트워크 요청 없음</span>
+    <span class="footer-brand">이음말 · Ium AAC</span>
+  </footer>
+
+  <!-- Speaking overlay -->
+  <div id="speak-overlay" class="speak-overlay" hidden>
+    <div class="speak-overlay-inner" role="status" aria-live="assertive">
+      <span class="speak-overlay-label" data-i18n="speak_overlay_label">지금 말하고 있어요</span>
+      <p id="speak-overlay-text" class="speak-overlay-text" aria-label="지금 말하는 문장"></p>
+      <button type="button" id="speak-overlay-close" class="btn" data-i18n="btn_close">닫기</button>
+    </div>
+  </div>
+
+  <!-- Pain big card -->
+  <div id="pain-card-modal" class="modal-backdrop" hidden>
+    <div class="pain-card-sheet" role="dialog" aria-modal="true" aria-labelledby="pain-card-title" aria-label="아픔 표현 카드">
+      <p class="tiny-label" id="pain-card-hint" data-i18n="pain_card_hint">이 화면을 의료진에게 보여 주세요</p>
+      <h2 id="pain-card-title" data-i18n="pain_card_title">아픈 곳을 이렇게 말해요</h2>
+      <p id="pain-card-text" class="pain-card-text"></p>
+      <div class="pain-card-actions">
+        <button type="button" id="pain-card-say" class="btn btn-primary big-btn" data-dwell>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l5 4V6l-5 4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>
+          <span data-i18n="pain_say">이렇게 말하기</span>
+        </button>
+        <button type="button" id="pain-card-close" class="btn btn-big" data-i18n="btn_close">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome dialog -->
+  <div id="welcome" class="modal-backdrop" hidden>
+    <div class="welcome-sheet" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-body">
+      <h2 id="welcome-title" data-i18n="welcome_title">이음말에 오신 것을 환영해요</h2>
+      <p id="welcome-body" data-i18n="welcome_body"></p>
+      <div class="welcome-options" id="welcome-options" role="radiogroup">
+        <button type="button" class="welcome-opt is-selected" data-mode="touch">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4.5a1.5 1.5 0 0 1 3 0V11M15 11V7a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-1a5 5 0 0 1-4-2L5 14a1.7 1.7 0 0 1 2.7-2L9 13"/></svg>
+          <span data-i18n="welcome_touch">손가락으로 누르기</span>
+        </button>
+        <button type="button" class="welcome-opt" data-mode="dwell">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3"/></svg>
+          <span data-i18n="welcome_dwell">머무르면 선택 (시선 · 손떨림)</span>
+        </button>
+        <button type="button" class="welcome-opt" data-mode="scan">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>
+          <span data-i18n="welcome_scan">스위치 하나로 스캔</span>
+        </button>
+        <button type="button" class="welcome-opt" data-mode="keyboard">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+          <span data-i18n="welcome_keyboard">키보드로 조작</span>
+        </button>
+      </div>
+      <p class="muted small" data-i18n="welcome_note">모든 설정은 이 기기에만 저장돼요. 나중에 언제든 바꿀 수 있어요.</p>
+      <div class="welcome-actions">
+        <button type="button" id="welcome-start" class="btn btn-primary big-btn" data-i18n="welcome_start">시작하기</button>
+        <button type="button" id="welcome-skip" class="btn-link" data-i18n="skip_welcome">둘러보기 먼저 하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="src/icons.js"></script>
+  <script src="src/board.js"></script>
+  <script src="src/i18n.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/speech.js"></script>
+  <script src="src/access.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

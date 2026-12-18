@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0e7c7b"/></marker></defs>
+<rect width="1200" height="800" fill="#f4f0e6"/>
+<text x="40" y="50" font-family="'Noto Sans CJK KR', sans-serif" font-size="27" font-weight="900" fill="#17302f" text-anchor="start" letter-spacing="0">Ium AAC (이음말) — system architecture</text>
+<text x="40" y="74" font-family="'Noto Sans CJK KR', sans-serif" font-size="13.5" font-weight="400" fill="#5d6b70" text-anchor="start" letter-spacing="0">One static page in one browser tab: no server, no account, no API key, no network request after load.</text>
+<rect x="884" y="26" width="276" height="38" rx="999" fill="#17302f" stroke="#17302f" stroke-width="1.6"/>
+<text x="1022" y="50" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="800" fill="#9fe3de" text-anchor="middle" letter-spacing="0">● 100% on-device · 0 network calls</text>
+<text x="40" y="118" font-family="'Noto Sans CJK KR', sans-serif" font-size="13" font-weight="800" fill="#0a5f5e" text-anchor="start" letter-spacing="0.12">01  INPUT LAYERS — access.js</text>
+<text x="1160" y="118" font-family="'Noto Sans CJK KR', sans-serif" font-size="12" font-weight="600" fill="#6b7a80" text-anchor="end" letter-spacing="0">every layer drives the same real &lt;button&gt; elements</text>
+<rect x="40" y="132" width="271" height="128" rx="14" fill="#fffdf7" stroke="#0e7c7b" stroke-width="1.8"/>
+<rect x="40" y="132" width="271" height="6" rx="3" fill="#0e7c7b"/>
+<text x="56" y="164" font-family="'Noto Sans CJK KR', sans-serif" font-size="15.5" font-weight="900" fill="#0e7c7b" text-anchor="start" letter-spacing="0">Touch</text>
+<text x="56" y="188" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Tap / click any tile, chip or button</text>
+<text x="56" y="209" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· All targets ≥ 44 px tall</text>
+<text x="56" y="230" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Multi-touch safe; tap-speaks the word</text>
+<rect x="327" y="132" width="271" height="128" rx="14" fill="#fffdf7" stroke="#1a4fd6" stroke-width="1.8"/>
+<rect x="327" y="132" width="271" height="6" rx="3" fill="#1a4fd6"/>
+<text x="343" y="164" font-family="'Noto Sans CJK KR', sans-serif" font-size="15.5" font-weight="900" fill="#1a4fd6" text-anchor="start" letter-spacing="0">Dwell  머무름</text>
+<text x="343" y="188" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Pointer rests on [data-dwell] 0.4–3.0 s</text>
+<text x="343" y="209" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· SVG ring fills around the tile edge</text>
+<text x="343" y="230" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Leaving early cancels the selection</text>
+<rect x="614" y="132" width="271" height="128" rx="14" fill="#fffdf7" stroke="#6b4bb8" stroke-width="1.8"/>
+<rect x="614" y="132" width="271" height="6" rx="3" fill="#6b4bb8"/>
+<text x="630" y="164" font-family="'Noto Sans CJK KR', sans-serif" font-size="15.5" font-weight="900" fill="#6b4bb8" text-anchor="start" letter-spacing="0">Switch scan  스위치</text>
+<text x="630" y="188" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Auto: row → item (Space / Enter selects)</text>
+<text x="630" y="209" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Step manual: Space = next, Enter = select</text>
+<text x="630" y="230" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Includes the nav bar → every screen by switch</text>
+<rect x="901" y="132" width="271" height="128" rx="14" fill="#fffdf7" stroke="#2f7a45" stroke-width="1.8"/>
+<rect x="901" y="132" width="271" height="6" rx="3" fill="#2f7a45"/>
+<text x="917" y="164" font-family="'Noto Sans CJK KR', sans-serif" font-size="15.5" font-weight="900" fill="#2f7a45" text-anchor="start" letter-spacing="0">Keyboard  키보드</text>
+<text x="917" y="188" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Arrow keys move through the tile grid</text>
+<text x="917" y="209" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Enter selects · Backspace deletes</text>
+<text x="917" y="230" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Ctrl+Enter speaks · Esc goes back</text>
+<line x1="176" y1="264" x2="176" y2="286" stroke="#9aa7ab" stroke-width="2.2" marker-end="url(#ar)"/>
+<line x1="446" y1="264" x2="446" y2="286" stroke="#9aa7ab" stroke-width="2.2" marker-end="url(#ar)"/>
+<line x1="716" y1="264" x2="716" y2="286" stroke="#9aa7ab" stroke-width="2.2" marker-end="url(#ar)"/>
+<line x1="986" y1="264" x2="986" y2="286" stroke="#9aa7ab" stroke-width="2.2" marker-end="url(#ar)"/>
+<text x="40" y="300" font-family="'Noto Sans CJK KR', sans-serif" font-size="13" font-weight="800" fill="#0a5f5e" text-anchor="start" letter-spacing="0.12">02  SCREENS — index.html + app.js + style.css</text>
+<text x="1160" y="300" font-family="'Noto Sans CJK KR', sans-serif" font-size="12" font-weight="600" fill="#6b7a80" text-anchor="end" letter-spacing="0">one scrolling page per job, all bilingual 한국어 / English</text>
+<rect x="40" y="314" width="211" height="154" rx="14" fill="#fffdf7" stroke="#cfc7b4" stroke-width="1.6"/>
+<rect x="40" y="314" width="211" height="34" rx="14" fill="#0e7c7b" opacity=".12"/>
+<text x="54" y="337" font-family="'Noto Sans CJK KR', sans-serif" font-size="14" font-weight="900" fill="#0e7c7b" text-anchor="start" letter-spacing="0">말하기 · Talk</text>
+<text x="54" y="370" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· 9 categories · 139 tiles</text>
+<text x="54" y="392" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Sentence bar chips + quick words</text>
+<text x="54" y="414" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Type-to-speak · speak overlay</text>
+<text x="54" y="456" font-family="'Noto Sans CJK KR', sans-serif" font-size="9.8" font-weight="600" fill="#7b8a90" text-anchor="start" letter-spacing="0">renders from app.js state</text>
+<rect x="267" y="314" width="211" height="154" rx="14" fill="#fffdf7" stroke="#cfc7b4" stroke-width="1.6"/>
+<rect x="267" y="314" width="211" height="34" rx="14" fill="#c24a2b" opacity=".12"/>
+<text x="281" y="337" font-family="'Noto Sans CJK KR', sans-serif" font-size="14" font-weight="900" fill="#c24a2b" text-anchor="start" letter-spacing="0">아픔 표현 · Pain</text>
+<text x="281" y="370" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Front + back body map, 15 regions</text>
+<text x="281" y="392" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Level 0–10 (number + word)</text>
+<text x="281" y="414" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Sensations + timing → Korean particles</text>
+<text x="281" y="456" font-family="'Noto Sans CJK KR', sans-serif" font-size="9.8" font-weight="600" fill="#7b8a90" text-anchor="start" letter-spacing="0">renders from app.js state</text>
+<rect x="494" y="314" width="211" height="154" rx="14" fill="#fffdf7" stroke="#cfc7b4" stroke-width="1.6"/>
+<rect x="494" y="314" width="211" height="34" rx="14" fill="#b3312c" opacity=".12"/>
+<text x="508" y="337" font-family="'Noto Sans CJK KR', sans-serif" font-size="14" font-weight="900" fill="#b3312c" text-anchor="start" letter-spacing="0">응급 카드 · Help card</text>
+<text x="508" y="370" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· KO + EN statement, always shown</text>
+<text x="508" y="392" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· 8 one-tap emergency phrases</text>
+<text x="508" y="414" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Optional name / contact / notes</text>
+<text x="508" y="456" font-family="'Noto Sans CJK KR', sans-serif" font-size="9.8" font-weight="600" fill="#7b8a90" text-anchor="start" letter-spacing="0">renders from app.js state</text>
+<rect x="721" y="314" width="211" height="154" rx="14" fill="#fffdf7" stroke="#cfc7b4" stroke-width="1.6"/>
+<rect x="721" y="314" width="211" height="34" rx="14" fill="#4a5568" opacity=".12"/>
+<text x="735" y="337" font-family="'Noto Sans CJK KR', sans-serif" font-size="14" font-weight="900" fill="#4a5568" text-anchor="start" letter-spacing="0">최근 기록 · History</text>
+<text x="735" y="370" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Latest 50 spoken messages</text>
+<text x="735" y="392" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Replay any sentence</text>
+<text x="735" y="414" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Clear in one tap</text>
+<text x="735" y="456" font-family="'Noto Sans CJK KR', sans-serif" font-size="9.8" font-weight="600" fill="#7b8a90" text-anchor="start" letter-spacing="0">renders from app.js state</text>
+<rect x="948" y="314" width="211" height="154" rx="14" fill="#fffdf7" stroke="#cfc7b4" stroke-width="1.6"/>
+<rect x="948" y="314" width="211" height="34" rx="14" fill="#6b4bb8" opacity=".12"/>
+<text x="962" y="337" font-family="'Noto Sans CJK KR', sans-serif" font-size="14" font-weight="900" fill="#6b4bb8" text-anchor="start" letter-spacing="0">설정 · Settings</text>
+<text x="962" y="370" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Input, tiles, theme, high contrast</text>
+<text x="962" y="392" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Colour-safe palette, spacing, motion</text>
+<text x="962" y="414" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#2c3e44" text-anchor="start" letter-spacing="0">· Custom tiles · JSON backup · card</text>
+<text x="962" y="456" font-family="'Noto Sans CJK KR', sans-serif" font-size="9.8" font-weight="600" fill="#7b8a90" text-anchor="start" letter-spacing="0">renders from app.js state</text>
+<line x1="600" y1="472" x2="600" y2="492" stroke="#9aa7ab" stroke-width="2.2" marker-end="url(#ar)"/>
+<line x1="590" y1="492" x2="590" y2="472" stroke="#9aa7ab" stroke-width="2.2" marker-end="url(#ar)"/>
+<text x="40" y="520" font-family="'Noto Sans CJK KR', sans-serif" font-size="13" font-weight="800" fill="#0a5f5e" text-anchor="start" letter-spacing="0.12">03  CORE MODULES — vanilla JS, no framework, no bundler</text>
+<text x="1160" y="520" font-family="'Noto Sans CJK KR', sans-serif" font-size="12" font-weight="600" fill="#6b7a80" text-anchor="end" letter-spacing="0">≈ 1,150 lines of app logic · 0 dependencies</text>
+<rect x="40" y="534" width="211" height="112" rx="14" fill="#17302f" stroke="#17302f" stroke-width="1.4"/>
+<text x="54" y="560" font-family="'Noto Sans Mono CJK KR', monospace" font-size="14.5" font-weight="800" fill="#9fe3de" text-anchor="start" letter-spacing="0">board.js</text>
+<text x="54" y="584" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">139 tiles × 9 categories</text>
+<text x="54" y="604" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">15 pain regions · 10 sensations</text>
+<text x="54" y="624" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">6 timings · card phrases</text>
+<rect x="267" y="534" width="211" height="112" rx="14" fill="#17302f" stroke="#17302f" stroke-width="1.4"/>
+<text x="281" y="560" font-family="'Noto Sans Mono CJK KR', monospace" font-size="14.5" font-weight="800" fill="#9fe3de" text-anchor="start" letter-spacing="0">icons.js</text>
+<text x="281" y="584" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">138 pictogram keys</text>
+<text x="281" y="604" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">(132 original SVG drawings)</text>
+<text x="281" y="624" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">inherit text colour</text>
+<rect x="494" y="534" width="211" height="112" rx="14" fill="#17302f" stroke="#17302f" stroke-width="1.4"/>
+<text x="508" y="560" font-family="'Noto Sans Mono CJK KR', monospace" font-size="14.5" font-weight="800" fill="#9fe3de" text-anchor="start" letter-spacing="0">i18n.js</text>
+<text x="508" y="584" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">Korean + English strings</text>
+<text x="508" y="604" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">runtime language toggle</text>
+<text x="508" y="624" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">html lang · TTS lang switch</text>
+<rect x="721" y="534" width="211" height="112" rx="14" fill="#17302f" stroke="#17302f" stroke-width="1.4"/>
+<text x="735" y="560" font-family="'Noto Sans Mono CJK KR', monospace" font-size="14.5" font-weight="800" fill="#9fe3de" text-anchor="start" letter-spacing="0">speech.js</text>
+<text x="735" y="584" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">SpeechSynthesis wrapper</text>
+<text x="735" y="604" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">ko-KR / en-US · rate 0.5–1.6×</text>
+<text x="735" y="624" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">graceful fallback + toast</text>
+<rect x="948" y="534" width="211" height="112" rx="14" fill="#17302f" stroke="#17302f" stroke-width="1.4"/>
+<text x="962" y="560" font-family="'Noto Sans Mono CJK KR', monospace" font-size="14.5" font-weight="800" fill="#9fe3de" text-anchor="start" letter-spacing="0">storage.js</text>
+<text x="962" y="584" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">localStorage profile v1</text>
+<text x="962" y="604" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">settings, tiles, card, history</text>
+<text x="962" y="624" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.3" font-weight="500" fill="#e8f1ef" text-anchor="start" letter-spacing="0">JSON export / import</text>
+<rect x="40" y="672" width="548" height="100" rx="14" fill="#e0f2f0" stroke="#0e7c7b" stroke-width="1.6"/>
+<text x="58" y="696" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="800" fill="#0a5f5e" text-anchor="start" letter-spacing="0">PRIVACY BOUNDARY  —  everything stays inside this browser tab</text>
+<text x="58" y="718" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#17302f" text-anchor="start" letter-spacing="0">No account · no cookies · no analytics · no third-party requests. Inputs live in page memory;</text>
+<text x="58" y="736" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#17302f" text-anchor="start" letter-spacing="0">the profile (settings, custom tiles, optional card text, history) is kept only in localStorage.</text>
+<text x="58" y="756" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#17302f" text-anchor="start" letter-spacing="0">Export / import is a local Blob download and FileReader parse — nothing is uploaded.</text>
+<rect x="604" y="672" width="556" height="100" rx="14" fill="#fffdf7" stroke="#cfc7b4" stroke-width="1.6"/>
+<text x="622" y="696" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="800" fill="#0a5f5e" text-anchor="start" letter-spacing="0">VERIFICATION  —  tools/check.py (Playwright, headless Chromium)</text>
+<text x="622" y="718" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#17302f" text-anchor="start" letter-spacing="0">106 assertions: touch · dwell timing &amp; cancel · auto + manual switch scan · keyboard · pain</text>
+<text x="622" y="736" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#17302f" text-anchor="start" letter-spacing="0">grammar · card · history · settings · custom tiles · backup · 390 px layout · ≥ 44 px targets ·</text>
+<text x="622" y="756" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.8" font-weight="500" fill="#17302f" text-anchor="start" letter-spacing="0">contrast ≥ 4.5:1 · zero external requests · zero console errors · no NaN / undefined text.</text>
+</svg>
